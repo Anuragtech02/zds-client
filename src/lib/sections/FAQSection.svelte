@@ -16,7 +16,7 @@
 	<SectionLayout className="text-white">
 		<div class="flex flex-col md:flex-row gap-10 md:gap-20">
 			<div class="md:w-1/3">
-				<h3 class="text-3xl md:text-4xl font-bold leading-tight sticky top-24">
+				<h3 class="text-3xl md:text-4xl font-bold leading-tight text-left sticky top-24">
 					{title}
 				</h3>
 			</div>

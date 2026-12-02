@@ -278,6 +278,14 @@ html {
 	}
 }
 
+/* Left-aligned CMS body (location and solution pages). The base styles above centre p/li,
+   and many entries also carry inline text-align:center from the editor, hence !important.
+   Only text is targeted: "Enquire Now" buttons sit in centred divs and stay centred, and
+   table header cells keep their own alignment. */
+.cms-left :is(h1, h2, h3, h4, h5, h6, p, li):not(th *) {
+	text-align: left !important;
+}
+
 .enq_now_btn {
 	background: linear-gradient(90deg, #f9429e, #d137b1, #7138d2, #2518D1);
 	font-size: 16px;

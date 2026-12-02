@@ -113,29 +113,49 @@ export const extractVideoID = (url: string) => {
 	}
 };
 
+/**
+ * Every entry of a collection, with only the given fields. Strapi returns 25 entries
+ * unless told otherwise and caps a request at 100, so this asks page by page until a
+ * page comes back short.
+ */
+async function fetchAllEntries(
+	collection: string,
+	fields: string[],
+	fetch: typeof globalThis.fetch
+): Promise<any[]> {
+	const pageSize = 100;
+	const entries: any[] = [];
+	for (let page = 1; ; page++) {
+		const query = new URLSearchParams({
+			sort: 'id',
+			'pagination[page]': String(page),
+			'pagination[pageSize]': String(pageSize)
+		});
+		fields.forEach((field, index) => query.append(`fields[${index}]`, field));
+		const batch = (await fetchCms(collection, query.toString(), fetch)) ?? [];
+		entries.push(...batch);
+		if (batch.length < pageSize) return entries;
+	}
+}
+
 export async function getAllWorks(fetch: typeof globalThis.fetch = globalThis.fetch) {
-	const populate = 'populate=slug';
-	return fetchCms('works', populate, fetch);
+	return fetchAllEntries('works', ['slug'], fetch);
 }
 
 export async function getAllBlogs(fetch: typeof globalThis.fetch = globalThis.fetch) {
-	const populate = 'populate=slug';
-	return fetchCms('blogs', populate, fetch);
+	return fetchAllEntries('blogs', ['slug'], fetch);
 }
 
 export async function getAllServices(fetch: typeof globalThis.fetch = globalThis.fetch) {
-	const populate = 'populate=slug';
-	return fetchCms('services', populate, fetch);
+	return fetchAllEntries('services', ['slug'], fetch);
 }
 
 export async function getAllSolutions(fetch: typeof globalThis.fetch = globalThis.fetch) {
-	const populate = 'populate=slug';
-	return fetchCms('solutions', populate, fetch);
+	return fetchAllEntries('solutions', ['slug'], fetch);
 }
 
 export async function getAllLocationPages(fetch: typeof globalThis.fetch = globalThis.fetch) {
-	const populate = 'populate[0]=slug&populate[1]=location';
-	return fetchCms('location-pages', populate, fetch);
+	return fetchAllEntries('location-pages', ['slug', 'location'], fetch);
 }
 
 export function sanitizeStructuredData(data: string) {

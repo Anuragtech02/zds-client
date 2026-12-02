@@ -142,7 +142,7 @@ const sitemap = (
 							? null
 							: `
   <url>
-    <loc>${website}/${page?.attributes.location}/${page?.attributes.slug}</loc>
+    <loc>${website}/${encodeURIComponent(page?.attributes.location)}/${page?.attributes.slug}</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
